@@ -29,9 +29,10 @@ tasks:
       - sh: '[ {{isAbs .DIR}} = true ]'
         msg: DIR must be an absolute path, since devbox runs tasks from this repository's root
     cmds:
-      # go-ianf-strict-template has no releases, so gonew copies its trunk's latest commit. Ask GitHub
-      # directly: the module proxy caches @latest, so it can lag a push.
-      - GOPROXY=direct go run golang.org/x/tools/cmd/gonew@v0.52.0 github.com/ianflanagan1/go-ianf-strict-template {{shellQuote .MODULE}} {{shellQuote .DIR}}
+      # Copy the trunk's latest commit, naming @main: @latest would take the highest tag, which can
+      # be older than the trunk. Ask GitHub directly: the module proxy caches a branch's commit, so it
+      # can lag a push.
+      - GOPROXY=direct go run golang.org/x/tools/cmd/gonew@v0.52.0 github.com/ianflanagan1/go-ianf-strict-template@main {{shellQuote .MODULE}} {{shellQuote .DIR}}
 
   new:application:
     internal: true
