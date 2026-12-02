@@ -115,6 +115,7 @@ tasks:
       - GOPROXY=direct go get -tool github.com/ianflanagan1/go-ianf-strict-baseline/cmd/go-ianf-strict-baseline@latest
       - go mod tidy
       - go tool go-ianf-strict-baseline write
+      - devbox run -- task setup
       - devbox run -- task check
       - git init --quiet --initial-branch=main
       - git add --all

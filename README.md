@@ -19,7 +19,7 @@ The directory must be an absolute path, because devbox runs tasks from this repo
 3. writes a README skeleton, and removes the licence, so you choose one;
 4. upgrades go-ianf-strict-baseline to its latest release, so a project never starts on an old baseline;
 5. generates `.golangci.yml`, `BASELINE.md`, the CI workflow and `Taskfile.yml` for the new module;
-6. runs `devbox run -- task check`;
+6. runs `devbox run -- task setup`, so direnv loads the devbox environment from the template's `.envrc`, then `devbox run -- task check`;
 7. creates a git repo on `main` with one commit.
 
 Publish it with `github publish` from repo-tools.
@@ -30,7 +30,7 @@ Publish it with `github publish` from repo-tools.
 |---|---|---|
 | golangci-lint config, generated from the module path in `go.mod` | `.golangci.yml` | `verify`: must match byte for byte |
 | CI: `devbox run -- task check` on each push and pull request | `.github/workflows/check.yml` | `verify`: must match byte for byte |
-| `check`, `lint`, `lint-file`, `test` and `integration` tasks, including the project's own from `Taskfile.project.yml` | `Taskfile.yml` | `verify`: must match byte for byte |
+| `setup`, which lets direnv load the devbox environment from the committed `.envrc`, and `check`, `lint`, `lint-file`, `test` and `integration` tasks, including the project's own from `Taskfile.project.yml` | `Taskfile.yml` | `verify`: must match byte for byte |
 | The architecture and conventions, with examples, for people and AI agents | `BASELINE.md`, imported by the project's `CLAUDE.md` | `verify`: must match byte for byte |
 | Go pinned to an exact version of the toolchain's minor version, golangci-lint and go-task to the baseline's versions | `devbox.json` packages | `verify` |
 | [coupled](https://github.com/ianflanagan1/coupled), which `check` runs to check the `COUPLED:` markers | `devbox.json` packages, with the commit pinned in `devbox.lock` | `verify` |

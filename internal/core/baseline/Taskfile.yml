@@ -10,6 +10,11 @@ includes:
     flatten: true
 
 tasks:
+  setup:
+    desc: Let direnv load the devbox environment
+    cmds:
+      - if command -v devbox >/dev/null && command -v direnv >/dev/null; then direnv allow; fi
+
   check:
     desc: Verify the project against go-ianf-strict-baseline, lint and test it, then lint its COUPLED tags
     cmds:
